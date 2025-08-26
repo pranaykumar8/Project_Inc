@@ -1,0 +1,5 @@
+package com.gadgets.Gadgets.entity;
+
+public class Gadget {
+
+}

@@ -1,0 +1,68 @@
+package com.gadgets.Gadgets.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.gadgets.Gadgets.entity.Gadget;
+import com.gadgets.Gadgets.service.GadgetService;
+
+@RestController
+@RequestMapping("/api/gadgets")
+public class GadgetController {
+
+	private final GadgetService gadgetService;
+
+    public GadgetController(GadgetService gadgetService) {
+        this.gadgetService = gadgetService;
+    }
+
+    // CREATE
+//    @PostMapping
+//    public ResponseEntity<Gadget> createGadget(@RequestBody Gadget gadget) {
+//        return ResponseEntity.ok(gadgetService.addGadget(gadget));
+//    }
+    
+    @PostMapping
+    public Gadget addGadget(Gadget gadget) {
+        return gadgetService.addGadget(gadget);
+    }
+
+
+    // READ ALL
+    @GetMapping
+    public ResponseEntity<List<Gadget>> getAllGadgets() {
+        return ResponseEntity.ok(gadgetService.getAllGadgets());
+    }
+
+    // READ ONE
+    @GetMapping("/{id}")
+    public ResponseEntity<Gadget> getGadgetById(@PathVariable Long id) {
+        return gadgetService.getGadgetById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // UPDATE
+    @PutMapping("/{id}")
+    public ResponseEntity<Gadget> updateGadget(@PathVariable Long id, @RequestBody Gadget gadgetDetails) {
+        return ResponseEntity.ok(gadgetService.updateGadget(id, gadgetDetails));
+    }
+
+    // DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteGadget(@PathVariable Long id) {
+        gadgetService.deleteGadget(id);
+        return ResponseEntity.noContent().build();
+    }
+
+
+}

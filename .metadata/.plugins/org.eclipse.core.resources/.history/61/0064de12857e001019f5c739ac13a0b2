@@ -1,0 +1,7 @@
+package com.gadgets.Gadgets.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface GadgetRepository extends JpaRepository<T, ID> {
+
+}

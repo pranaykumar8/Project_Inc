@@ -1,0 +1,66 @@
+package com.gadgets.Gadgets.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
+import com.gadgets.Gadgets.entity.Gadget;
+import com.gadgets.Gadgets.repo.GadgetRepository;
+
+@Service
+public class GadgetService {
+	private final GadgetRepository gadgetRepository;
+
+    public GadgetService(GadgetRepository gadgetRepository) {
+        this.gadgetRepository = gadgetRepository;
+    }
+
+    // Create
+    public Gadget addGadget(Gadget gadget) {
+        return gadgetRepository.save(gadget);
+    }
+
+    // Read All
+    public List<Gadget> getAllGadgets() {
+        return gadgetRepository.findAll();
+    }
+
+    // Read One
+    public Optional<Gadget> getGadgetById(Long id) {
+        return gadgetRepository.findById(id);
+    }
+
+    // Update
+    public Gadget updateGadget(Long id, Gadget gadgetDetails) {
+        return gadgetRepository.findById(id).map(gadget -> {
+            gadget.setGadgetName(gadgetDetails.getGadgetName());
+            gadget.setBrandName(gadgetDetails.getBrandName());
+            gadget.setModelName(gadgetDetails.getModelName());
+            gadget.setSpecifications(gadgetDetails.getSpecifications());
+            gadget.setPrice(gadgetDetails.getPrice());
+            gadget.setFeedback(gadgetDetails.getFeedback());
+            return gadgetRepository.save(gadget);
+        }).orElseThrow(() -> new RuntimeException("Gadget not found with id " + id));
+    }
+
+    // Delete
+    public void deleteGadget(Long id) {
+        gadgetRepository.deleteById(id);
+    }
+    
+ // GadgetService.java
+    public Page<Gadget> getAllGadgetsPaginated(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return gadgetRepository.findAll(pageable);
+    }
+
+    
+    
+    //=====
+    public List<Gadget> getGadgetsByUserEmail(String email) {
+        return gadgetRepository.findByAddedBy(email);
+    }
+
+
+}

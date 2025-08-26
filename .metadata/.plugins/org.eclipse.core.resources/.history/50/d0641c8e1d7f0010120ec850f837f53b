@@ -1,0 +1,5 @@
+package com.gadgets.Gadgets.controller;
+
+public class AuthController {
+
+}
